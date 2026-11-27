@@ -299,7 +299,7 @@ body {
 ======================================== */
 
 /* HTML全体の固定設定を解除 */
-html:has(body.mobile-layout) {
+html.mobile-layout {
     width: 100%;
     height: auto;
     min-height: 100%;

@@ -3,16 +3,22 @@ function isMobileDevice() {
 
     const ua = navigator.userAgent;
 
-    // iPhone・iPad・Androidなどの判定
-    const isMobile =
+    // User-Agentによる判定
+    const isMobileUA =
         /iPhone|iPad|iPod|Android|Mobile/i.test(ua);
 
-    // PCとして認識されるiPadへの対応
+    // iPadなどのデスクトップ表示への対応
     const isIPad =
         /Macintosh/i.test(ua) &&
         navigator.maxTouchPoints > 1;
 
-    return isMobile || isIPad;
+    // タッチ操作が主な入力手段かどうか
+    const isTouchDevice =
+        navigator.maxTouchPoints > 0 &&
+        window.matchMedia("(pointer: coarse)").matches &&
+        window.matchMedia("(hover: none)").matches;
+
+    return isMobileUA || isIPad || isTouchDevice;
 }
 
 
@@ -25,14 +31,18 @@ function adjustScale() {
     const winWidth = window.innerWidth;
     const winHeight = window.innerHeight;
 
+    const html = document.documentElement;
     const body = document.body;
 
-    // スマートフォン・タブレットの場合
-    if (isMobileDevice()) {
+    const isMobile = isMobileDevice();
 
-        body.classList.add("mobile-layout");
+    // HTMLとbodyの両方にクラスを設定
+    html.classList.toggle("mobile-layout", isMobile);
+    body.classList.toggle("mobile-layout", isMobile);
 
-        // PC用の縮小処理を解除
+    // スマートフォン・タブレット
+    if (isMobile) {
+
         body.style.transform = "";
         body.style.left = "";
         body.style.top = "";
@@ -41,10 +51,7 @@ function adjustScale() {
         return;
     }
 
-    // PCの場合
-    body.classList.remove("mobile-layout");
-
-    // 従来通り16:9の画面を維持
+    // PC：従来通り16:9を維持
     const scale = Math.min(
         winWidth / baseWidth,
         winHeight / baseHeight
@@ -59,8 +66,14 @@ function adjustScale() {
 }
 
 
+// ページ読み込み時
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded", adjustScale
+    );
+} else {
+    adjustScale();
+}
+
 // 画面サイズ変更時
 window.addEventListener("resize", adjustScale);
-
-// ページ読み込み時
-window.addEventListener("DOMContentLoaded", adjustScale);
