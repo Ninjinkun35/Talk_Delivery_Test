@@ -293,3 +293,171 @@ body {
         opacity: 1;
     }
 }
+
+/* ========================================
+   スマートフォン・タブレット対応
+======================================== */
+
+/* HTML全体の固定設定を解除 */
+html:has(body.mobile-layout) {
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+    display: block;
+}
+
+/* スマートフォン用の画面全体 */
+body.mobile-layout {
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+    display: block;
+    position: relative;
+    transform: none;
+    left: auto;
+    top: auto;
+}
+
+/* メインコンテンツ */
+.mobile-layout .main {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* 横並びから縦並びに変更 */
+.mobile-layout .main-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    padding: 12px;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+/* 左画面・右画面 */
+.mobile-layout .left,
+.mobile-layout .right {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+}
+
+/* 音声合成機能・文字サイズ設定 */
+.mobile-layout .control-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.mobile-layout .voice-control,
+.mobile-layout .font-control {
+    width: 100%;
+}
+
+.mobile-layout .voice-control label,
+.mobile-layout .font-control label {
+    font-size: 16px;
+}
+
+.mobile-layout #voiceType {
+    width: 100%;
+    height: 44px;
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+.mobile-layout #fontSizeRange {
+    width: 100%;
+    height: 35px;
+    margin: 0;
+}
+
+/* テキスト入力欄 */
+.mobile-layout .Contribution {
+    flex: none;
+    width: 100%;
+    height: 180px;
+}
+
+.mobile-layout .Contribution > textarea {
+    width: 100%;
+    height: 100%;
+    font-size: 28px;
+    padding: 10px;
+}
+
+/* カメラ映像 */
+.mobile-layout .Camera {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0;
+    border-radius: 8px;
+}
+
+.mobile-layout .Camera > video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 呼びかけ機能 */
+.mobile-layout #CallingType {
+    height: 44px;
+    font-size: 16px;
+}
+
+.mobile-layout #Calling {
+    height: 50px;
+    font-size: 20px;
+}
+
+/* 発言ログ領域 */
+.mobile-layout .container {
+    width: 100%;
+    height: auto;
+    padding: 0 12px 12px;
+    box-sizing: border-box;
+}
+
+/* ログ切り替えボタン */
+.mobile-layout .log-mode-buttons {
+    position: static;
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.mobile-layout .log-mode-buttons button {
+    flex: 1;
+    min-height: 44px;
+    font-size: 14px;
+    padding: 6px;
+}
+
+/* 発言ログ */
+.mobile-layout .log-section {
+    width: 100%;
+    height: 150px;
+    padding: 10px;
+    font-size: 22px;
+    overflow-y: auto;
+    border-radius: 8px;
+}
+
+/* 相槌ボタン */
+.mobile-layout .reaction-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mobile-layout .reaction-btn {
+    flex: 1 1 40%;
+    height: 44px;
+    font-size: 16px;
+}

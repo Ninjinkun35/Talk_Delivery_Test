@@ -283,45 +283,45 @@ document.addEventListener('DOMContentLoaded', async () => {
     // ↑相槌ボタンのイベントリスナー↑
 });
 
-document.addEventListener('DOMContentLoaded', () => {
+// document.addEventListener('DOMContentLoaded', () => {
 
-    const enableTTS = document.getElementById('enableTTS');
-    const ttsStatus = document.getElementById('ttsStatus');
+//     const enableTTS = document.getElementById('enableTTS');
+//     const ttsStatus = document.getElementById('ttsStatus');
 
-    if (!enableTTS || !ttsStatus) return;
+//     if (!enableTTS || !ttsStatus) return;
 
-    enableTTS.addEventListener('click', () => {
+//     enableTTS.addEventListener('click', () => {
 
-        ttsStatus.textContent = '音声合成：開始待ち';
+//         ttsStatus.textContent = '音声合成：開始待ち';
 
-        const synth = window.speechSynthesis;
+//         const synth = window.speechSynthesis;
 
-        synth.cancel();
+//         synth.cancel();
 
-        if (synth.paused) {
-            synth.resume();
-        }
+//         if (synth.paused) {
+//             synth.resume();
+//         }
 
-        const utterance = new SpeechSynthesisUtterance(
-            '音声合成を開始します。'
-        );
+//         const utterance = new SpeechSynthesisUtterance(
+//             '音声合成を開始します。'
+//         );
 
-        utterance.lang = 'ja-JP';
+//         utterance.lang = 'ja-JP';
 
-        utterance.onstart = () => {
-            ttsStatus.textContent = '音声合成：読み上げ中';
-        };
+//         utterance.onstart = () => {
+//             ttsStatus.textContent = '音声合成：読み上げ中';
+//         };
 
-        utterance.onend = () => {
-            ttsStatus.textContent = '音声合成：正常終了';
-        };
+//         utterance.onend = () => {
+//             ttsStatus.textContent = '音声合成：正常終了';
+//         };
 
-        utterance.onerror = (e) => {
-            ttsStatus.textContent = '音声合成エラー：' + e.error;
-        };
+//         utterance.onerror = (e) => {
+//             ttsStatus.textContent = '音声合成エラー：' + e.error;
+//         };
 
-        synth.speak(utterance);
+//         synth.speak(utterance);
 
-    });
+//     });
 
-});
+// });
