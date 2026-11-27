@@ -77,3 +77,16 @@ if (document.readyState === "loading") {
 
 // 画面サイズ変更時
 window.addEventListener("resize", adjustScale);
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    alert(
+        "端末判定：" +
+        (isMobileDevice() ? "スマホ" : "PC") +
+        "\n\nタッチポイント数：" +
+        navigator.maxTouchPoints +
+        "\n\nUser-Agent：" +
+        navigator.userAgent
+    );
+
+});
