@@ -325,3 +325,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    alert(
+        "端末判定：" +
+        (isMobileDevice() ? "スマホ" : "PC") +
+        "\n\nUser-Agent：" +
+        navigator.userAgent +
+        "\n\nHTMLクラス：" +
+        document.documentElement.className +
+        "\n\nbodyクラス：" +
+        document.body.className
+    );
+
+});
