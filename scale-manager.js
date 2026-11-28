@@ -3,22 +3,21 @@ function isMobileDevice() {
 
     const ua = navigator.userAgent;
 
-    // User-Agentによる判定
-    const isMobileUA =
-        /iPhone|iPad|iPod|Android|Mobile/i.test(ua);
+    // Windows端末は必ずPCとして扱う
+    if (/Windows/i.test(ua)) {
+        return false;
+    }
 
-    // iPadなどのデスクトップ表示への対応
-    const isIPad =
+    // iPhone・iPad・Androidの判定
+    const isMobileUA =
+        /iPhone|iPad|iPod|Android/i.test(ua);
+
+    // デスクトップ表示のiPad・iPhoneへの対応
+    const isAppleMobile =
         /Macintosh/i.test(ua) &&
         navigator.maxTouchPoints > 1;
 
-    // タッチ操作が主な入力手段かどうか
-    const isTouchDevice =
-        navigator.maxTouchPoints > 0 &&
-        window.matchMedia("(pointer: coarse)").matches &&
-        window.matchMedia("(hover: none)").matches;
-
-    return isMobileUA || isIPad || isTouchDevice;
+    return isMobileUA || isAppleMobile;
 }
 
 
